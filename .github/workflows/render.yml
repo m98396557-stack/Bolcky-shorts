@@ -17,52 +17,116 @@ on:
         default: "0.67"
 
 jobs:
-  render:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-
+    outputs:
+      total_frames: ${{ steps.meta.outputs.total_frames }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Unzip studio
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Unzip & install deps
         run: |
           rm -rf studio && mkdir -p studio
           unzip -q blocky-studio-v9-github-ready.zip -d studio
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Setup Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install system deps (ffmpeg + headless Chrome libs)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
-
-      - name: Install Node dependencies
-        working-directory: studio
-        run: npm install --no-audit --no-fund
-
-      - name: Install Python dependencies
-        working-directory: studio
-        run: pip install -q -r requirements.txt
-
-      - name: Run full video pipeline
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r studio/requirements.txt
+          cd studio && npm install --no-audit --no-fund
+      - name: Build audio, story & final.json
+        id: meta
         working-directory: studio
         run: |
-          chmod +x run_pipeline.sh
-          ./run_pipeline.sh "${{ github.event.inputs.project }}" "${{ github.event.inputs.voice }}" "${{ github.event.inputs.scale }}"
+          PROJ="${{ github.event.inputs.project }}"
+          VOICE="${{ github.event.inputs.voice }}"
+          DIR="projects/$PROJ"
+          mkdir -p "$DIR/audio" public/audio out
+          if [ ! -f "$DIR/audio/narration.wav" ]; then
+            edge-tts --voice "$VOICE" --rate="+15%" -f "$DIR/script.txt" --write-media "$DIR/audio/narration.mp3"
+            ffmpeg -y -v error -i "$DIR/audio/narration.mp3" -ac 1 -ar 48000 "$DIR/audio/narration.wav"
+          fi
+          python3 scripts/align.py "$DIR/audio/narration.wav" "$DIR/script.txt" "$DIR/words.json" --lang auto
+          [ -f "$DIR/make_story.py" ] && python3 "$DIR/make_story.py"
+          python3 scripts/preflight_check.py "$PROJ"
+          npx tsx scripts/build-video.ts "$DIR"
+          if [ -f "$DIR/sounds.json" ]; then
+            python3 scripts/mix_audio.py "$DIR/audio/narration.wav" "$DIR/words.json" public/audio/mix.wav --sounds "$DIR/sounds.json"
+          else
+            python3 scripts/mix_audio.py "$DIR/audio/narration.wav" "$DIR/words.json" public/audio/mix.wav
+          fi
+          FRAMES=$(python3 -c "import json; d=json.load(open('$DIR/final.json')); print(sum(s['frames'] for s in d['shots']['shots']))")
+          echo "total_frames=$FRAMES" >> "$GITHUB_OUTPUT"
+          echo "Total frames: $FRAMES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-data
+          path: |
+            studio/projects/${{ github.event.inputs.project }}/final.json
+            studio/public/audio/mix.wav
+          retention-days: 1
 
-      - name: Upload rendered MP4
-        uses: actions/upload-artifact@v4
+  render_part:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Unzip & install Chrome libs
+        run: |
+          rm -rf studio && mkdir -p studio
+          unzip -q blocky-studio-v9-github-ready.zip -d studio
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          cd studio && npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-data
+          path: studio
+      - name: Render chunk ${{ matrix.part }}
+        working-directory: studio
+        run: |
+          TOTAL=${{ needs.prep.outputs.total_frames }}
+          PART=${{ matrix.part }}
+          START=$(( TOTAL * PART / 4 ))
+          END=$(( TOTAL * (PART + 1) / 4 - 1 ))
+          echo "Rendering frames $START-$END (of $TOTAL)"
+          ./node_modules/.bin/remotion render Final "part_${PART}.mp4" \
+            --props="projects/${{ github.event.inputs.project }}/final.json" \
+            --frames="${START}-${END}" --muted \
+            --scale="${{ github.event.inputs.scale }}" \
+            --gl=angle-egl --concurrency=2 --timeout=120000 \
+          || ./node_modules/.bin/remotion render Final "part_${PART}.mp4" \
+            --props="projects/${{ github.event.inputs.project }}/final.json" \
+            --frames="${START}-${END}" --muted \
+            --scale="${{ github.event.inputs.scale }}" \
+            --gl=swangle --concurrency=1 --timeout=120000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: studio/part_${{ matrix.part }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: render_part
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { pattern: "*", path: parts }
+      - name: Merge 4 parts + audio
+        run: |
+          printf "file '%s'\n" parts/part-0/part_0.mp4 parts/part-1/part_1.mp4 parts/part-2/part_2.mp4 parts/part-3/part_3.mp4 > list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -i parts/build-data/public/audio/mix.wav -c:v copy -c:a aac -shortest final.mp4
+          ls -lh final.mp4
+      - uses: actions/upload-artifact@v4
         with:
           name: ${{ github.event.inputs.project }}-mp4
-          path: studio/out/${{ github.event.inputs.project }}.mp4
-          if-no-files-found: error
+          path: final.mp4
           retention-days: 14
