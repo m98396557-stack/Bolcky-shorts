@@ -1,0 +1,68 @@
+name: Render Roblox Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder inside projects/"
+        required: true
+        default: "shehar-pause-ho-gaya"
+      voice:
+        description: "edge-tts voice"
+        required: false
+        default: "hi-IN-MadhurNeural"
+      scale:
+        description: "Render scale (0.67 = fast 720x1280 HD, 1.0 = Full HD 1080x1920)"
+        required: false
+        default: "0.67"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip studio
+        run: |
+          rm -rf studio && mkdir -p studio
+          unzip -q blocky-studio-v9-github-ready.zip -d studio
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system deps (ffmpeg + headless Chrome libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Install Node dependencies
+        working-directory: studio
+        run: npm install --no-audit --no-fund
+
+      - name: Install Python dependencies
+        working-directory: studio
+        run: pip install -q -r requirements.txt
+
+      - name: Run full video pipeline
+        working-directory: studio
+        run: |
+          chmod +x run_pipeline.sh
+          ./run_pipeline.sh "${{ github.event.inputs.project }}" "${{ github.event.inputs.voice }}" "${{ github.event.inputs.scale }}"
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.project }}-mp4
+          path: studio/out/${{ github.event.inputs.project }}.mp4
+          if-no-files-found: error
+          retention-days: 14
