@@ -65,7 +65,7 @@ jobs:
           else
             python3 scripts/mix_audio.py "$DIR/audio/narration.wav" "$DIR/words.json" public/audio/mix.wav
           fi
-          FRAMES=$(python3 -c "import json; d=json.load(open('$DIR/final.json')); print(sum(s['frames'] for s in d['shots']) + d.get('endHoldFrames', 0))")
+          FRAMES=$(python3 -c "import json; d=json.load(open('$DIR/final.json')); s=d['shots']['shots'] if isinstance(d['shots'], dict) else d['shots']; print(sum(x['frames'] for x in s))")
           echo "total_frames=$FRAMES" >> "$GITHUB_OUTPUT"
           echo "Total frames: $FRAMES"
 
