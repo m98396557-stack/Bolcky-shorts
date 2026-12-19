@@ -100,7 +100,7 @@ jobs:
           echo "Using zip: $ZIP"
           unzip -q "$ZIP" -d studio
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libgl1-mesa-dri
           cd studio && npm install --no-audit --no-fund
 
       - uses: actions/download-artifact@v4
@@ -122,12 +122,12 @@ jobs:
             --props="projects/${{ github.event.inputs.project }}/final.json" \
             --frames="${START}-${END}" \
             --scale="${{ github.event.inputs.scale }}" \
-            --gl=angle-egl --crf=18 --muted \
+            --gl=swangle --concurrency=1 --crf=18 --muted \
           || npx remotion render src/index.ts Final "out/part_${PART}.mp4" \
             --props="projects/${{ github.event.inputs.project }}/final.json" \
             --frames="${START}-${END}" \
             --scale="${{ github.event.inputs.scale }}" \
-            --gl=swangle --crf=18 --muted
+            --gl=angle --concurrency=1 --crf=18 --muted
 
       - uses: actions/upload-artifact@v4
         with:
