@@ -14,7 +14,7 @@ on:
       scale:
         description: "Render scale (0.5 = 540x960, 0.75 = 810x1440, 1.0 = 1080x1920)"
         required: true
-        default: "0.5"
+        default: "1.0"
         type: choice
         options:
           - "0.5"
@@ -102,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -131,13 +131,13 @@ jobs:
         with:
           name: prep-bundle
 
-      - name: Render chunk ${{ matrix.part }} of 8
+      - name: Render chunk ${{ matrix.part }} of 20
         run: |
           TOTAL="${{ needs.prep.outputs.total_frames }}"
           PART="${{ matrix.part }}"
-          START=$(( TOTAL * PART / 8 ))
-          END=$(( TOTAL * (PART + 1) / 8 - 1 ))
-          if [ "$PART" -eq 7 ]; then END=$(( TOTAL - 1 )); fi
+          START=$(( TOTAL * PART / 20 ))
+          END=$(( TOTAL * (PART + 1) / 20 - 1 ))
+          if [ "$PART" -eq 19 ]; then END=$(( TOTAL - 1 )); fi
           echo "Rendering frames $START..$END (total $TOTAL) at scale ${{ github.event.inputs.scale }}"
           mkdir -p out
           npx remotion render src/index.ts Final "out/part_${PART}.mp4" \
@@ -163,16 +163,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Download prepared bundle & all 8 chunks
+      - name: Download prepared bundle & all 20 chunks
         uses: actions/download-artifact@v4
         with:
           path: merged_in
 
-      - name: Merge 8 parts + audio
+      - name: Merge 20 parts + audio
         run: |
           mkdir -p out
           rm -f concat.txt
-          for i in 0 1 2 3 4 5 6 7; do
+          for i in $(seq 0 19); do
             echo "file 'merged_in/part-${i}/part_${i}.mp4'" >> concat.txt
           done
           AUDIO="merged_in/prep-bundle/public/audio/${{ github.event.inputs.project }}.wav"
