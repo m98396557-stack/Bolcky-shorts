@@ -1,0 +1,73 @@
+name: Storyboard Preview (Fast 1-Frame/Shot)
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder name inside projects/"
+        required: true
+        default: "first-bench"
+      lang:
+        description: "Whisper language (hi for Hinglish/Hindi, en for English)"
+        required: true
+        default: "hi"
+      model:
+        description: "Whisper model (small or medium)"
+        required: true
+        default: "small"
+
+jobs:
+  storyboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system WebGL, FFmpeg & Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1-mesa-dri libegl1 libgles2 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y ffmpeg libgl1-mesa-dri libegl1 libgles2 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+          pip install --no-cache-dir numpy imageio-ffmpeg faster-whisper opencv-python-headless pillow
+
+      - name: Unpack latest zip
+        run: |
+          ZIP=$(ls -t *.zip | head -n 1)
+          echo "Using zip: $ZIP"
+          rm -rf work && mkdir -p work
+          unzip -q "$ZIP" -d work
+
+      - name: Build storyboard.json & render 1 frame per shot
+        run: |
+          cd work/blocky-studio
+          P="projects/${{ inputs.project }}"
+          python3 scripts/preflight_check.py "${{ inputs.project }}"
+          npm install --no-audit --no-fund
+          python3 scripts/align.py "$P/audio/narration.wav" "$P/script.txt" "$P/words.json" --lang "${{ inputs.lang }}" --model "${{ inputs.model }}"
+          npx tsx scripts/build-video.ts "$P"
+          npx tsx scripts/storyboard.ts "$P"
+          mkdir -p out
+          npx remotion render src/index.ts Final "out/${{ inputs.project }}_board" \
+            --props="$P/storyboard.json" \
+            --sequence \
+            --image-format=jpeg \
+            --scale=0.5 \
+            --gl=swangle \
+            --concurrency=1
+          python3 scripts/board_sheet.py "$P" "out/${{ inputs.project }}_board" "out/${{ inputs.project }}_storyboard.jpg"
+          ls -lh "out/${{ inputs.project }}_storyboard.jpg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.project }}-storyboard
+          path: |
+            work/blocky-studio/out/${{ inputs.project }}_storyboard.jpg
+            work/blocky-studio/projects/${{ inputs.project }}/beats.md
+          retention-days: 3
