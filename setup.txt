@@ -1,0 +1,7 @@
+npm install
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt        # Windows: .venv\Scripts\python -m pip install -r requirements.txt
+
+# Optional: edge-tts for natural narration voices (needs internet at run time)   .venv/bin/python -m pip install edge-tts
+# Optional: espeak-ng for offline narration (apt install espeak-ng / brew install espeak)
+# Only if Remotion cannot download its browser (locked-down sandbox): bash scripts/get_chrome.sh

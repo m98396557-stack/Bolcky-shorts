@@ -1,0 +1,30 @@
+{
+ "hero": {
+  "skin": "#f6cba4",
+  "hair": {
+   "style": "messyAnime",
+   "color": "#22b4f5",
+   "accentColor": "#5fd3ff"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#101216",
+    "color2": "#1fb7f6",
+    "bands": 7,
+    "collar": "#101216"
+   },
+   "sleeves": {
+    "color": "#101216",
+    "color2": "#1fb7f6",
+    "bands": 6,
+    "length": 1,
+    "cuff": "#101216"
+   },
+   "legs": {
+    "color": "#0d0f14",
+    "shoes": "#15171c"
+   }
+  }
+ }
+}

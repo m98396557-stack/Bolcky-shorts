@@ -1,73 +1,60 @@
-name: Storyboard Preview (Fast 1-Frame/Shot)
-
+name: storyboard
+# Fast check before the full render: aligns the voice-over, builds story.json, renders ONE frame per shot and publishes a contact sheet + the story report.
 on:
   workflow_dispatch:
     inputs:
-      project:
-        description: "Project folder name inside projects/"
-        required: true
-        default: "first-bench"
-      lang:
-        description: "Whisper language (hi for Hinglish/Hindi, en for English)"
-        required: true
-        default: "hi"
-      model:
-        description: "Whisper model (small or medium)"
-        required: true
-        default: "small"
-
+      project: { description: "folder name under projects/", required: true }
+      lang: { description: "narration language (hi, en, ...)", default: "hi" }
+permissions: { contents: write }
 jobs:
-  storyboard:
+  board:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
+    env: { GITHUB_TOKEN: "${{ github.token }}", P: "${{ inputs.project }}" }
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
+        with: { node-version: 20 }
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install system WebGL, FFmpeg & Python deps
+        with: { python-version: "3.11" }
+      - name: system libraries for Chrome
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg libgl1-mesa-dri libegl1 libgles2 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y ffmpeg libgl1-mesa-dri libegl1 libgles2 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
-          pip install --no-cache-dir numpy imageio-ffmpeg faster-whisper opencv-python-headless pillow
-
-      - name: Unpack latest zip
+          exec > >(tee -a ci.log) 2>&1
+          sudo apt-get update -y
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 ffmpeg
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+      - name: install
         run: |
-          ZIP=$(ls -t *.zip | head -n 1)
-          echo "Using zip: $ZIP"
-          rm -rf work && mkdir -p work
-          unzip -q "$ZIP" -d work
-
-      - name: Build storyboard.json & render 1 frame per shot
-        run: |
-          cd work/blocky-studio
-          P="projects/${{ inputs.project }}"
-          python3 scripts/preflight_check.py "${{ inputs.project }}"
+          exec > >(tee -a ci.log) 2>&1
           npm install --no-audit --no-fund
-          python3 scripts/align.py "$P/audio/narration.wav" "$P/script.txt" "$P/words.json" --lang "${{ inputs.lang }}" --model "${{ inputs.model }}"
-          npx tsx scripts/build-video.ts "$P"
-          npx tsx scripts/storyboard.ts "$P"
-          mkdir -p out
-          npx remotion render src/index.ts Final "out/${{ inputs.project }}_board" \
-            --props="$P/storyboard.json" \
-            --sequence \
-            --image-format=jpeg \
-            --scale=0.5 \
-            --gl=swangle \
-            --concurrency=1
-          python3 scripts/board_sheet.py "$P" "out/${{ inputs.project }}_board" "out/${{ inputs.project }}_storyboard.jpg"
-          ls -lh "out/${{ inputs.project }}_storyboard.jpg"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ inputs.project }}-storyboard
-          path: |
-            work/blocky-studio/out/${{ inputs.project }}_storyboard.jpg
-            work/blocky-studio/projects/${{ inputs.project }}/beats.md
-          retention-days: 3
+          python -m pip install -r requirements.txt
+      - name: align voice-over, build, check
+        run: |
+          exec > >(tee -a ci.log) 2>&1
+          L="${{ inputs.lang }}"; M=small; [ "$L" != "en" ] && M=medium
+          if [ ! -f "projects/$P/words.json" ]; then python scripts/align.py "projects/$P/audio/narration.wav" "projects/$P/script.txt" "projects/$P/words.json" --lang "$L" --model "$M"; fi
+          python scripts/voice_check.py "projects/$P/audio/narration.wav" "projects/$P/words.json" || true
+          npx tsx scripts/build-video.ts "projects/$P"
+          python scripts/story_check.py "projects/$P" | tee "projects/$P/story_report.txt"
+          npx tsx scripts/storyboard.ts "projects/$P"
+      - name: render the storyboard
+        run: |
+          exec > >(tee -a ci.log) 2>&1
+          npx remotion browser ensure
+          python scripts/render.py "projects/$P/storyboard.json" "out/${P}_board.mp4" --budget 0 --scale 0.5 --gl swangle
+          python scripts/board_sheet.py "projects/$P" "out/${P}_board_frames" "out/${P}_storyboard.jpg"
+          python scripts/qa_score.py frames "out/${P}_board_frames" lab/target/profile.json || true
+      - name: keep words.json in the repository
+        run: |
+          git config user.email ci@example.com; git config user.name ci
+          git add "projects/$P/words.json" "projects/$P/story_report.txt" || true
+          git commit -m "words and report for $P [skip ci]" || true
+          git push || true
+      - name: publish sheet
+        run: |
+          gh release delete "board-$P" -y --cleanup-tag || true
+          gh release create "board-$P" "out/${P}_storyboard.jpg" "projects/$P/story_report.txt" -t "storyboard $P" -n "storyboard sheet and story report"
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: log on failure
+        if: failure()
+        run: bash scripts/ci_push_log.sh storyboard

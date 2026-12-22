@@ -1,0 +1,3128 @@
+{
+ "audio": "audio/vivi_boss.wav",
+ "names": [
+  "Vivi",
+  "Boss",
+  "Client",
+  "Sathi"
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "1_shot",
+   "cue": 0,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "pointForward",
+       "word": 4
+      }
+     ],
+     "faces": [
+      {
+       "word": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 4,
+       "v": "joy"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 4,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 1
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "2_shot",
+   "cue": 8,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "nodAgree",
+       "word": 12
+      }
+     ],
+     "faces": [
+      {
+       "word": 8,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 12,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 12,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "3_shot",
+   "cue": 17,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 20
+      }
+     ],
+     "faces": [
+      {
+       "word": 17,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 20,
+       "v": "happyArcs"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "4_shot",
+   "cue": 24,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "thinkChin",
+       "word": 27
+      }
+     ],
+     "faces": [
+      {
+       "word": 24,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 27,
+       "v": "dotSmile"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "5_shot",
+   "cue": 31,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "handsOnHips",
+       "word": 33
+      }
+     ],
+     "faces": [
+      {
+       "word": 31,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 33,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 33,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 5
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "6_shot",
+   "cue": 36,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "sitFloor",
+       "word": 39
+      }
+     ],
+     "faces": [
+      {
+       "word": 36,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 39,
+       "v": "softSmile"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "7_shot",
+   "cue": 43,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "crossArms",
+       "word": 45
+      }
+     ],
+     "faces": [
+      {
+       "word": 43,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 45,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "8_shot",
+   "cue": 48,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 50
+      }
+     ],
+     "faces": [
+      {
+       "word": 48,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 50,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "client",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 50,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "9_shot",
+   "cue": 53,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -8,
+      1
+     ],
+     "yaw": 90,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "stand",
+       "at": 36
+      }
+     ],
+     "faces": [
+      {
+       "word": 53,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 55,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -8,
+        1
+       ]
+      },
+      {
+       "f": 36,
+       "pos": [
+        2.8,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 54,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 9
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "10_shot",
+   "cue": 56,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "fistPump",
+       "word": 58
+      }
+     ],
+     "faces": [
+      {
+       "word": 56,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 58,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "11_shot",
+   "cue": 62,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "nodAgree",
+       "word": 65
+      }
+     ],
+     "faces": [
+      {
+       "word": 62,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 65,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "12_shot",
+   "cue": 68,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 71
+      }
+     ],
+     "faces": [
+      {
+       "word": 68,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 71,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "13_shot",
+   "cue": 74,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "sitFloor",
+       "word": 78
+      }
+     ],
+     "faces": [
+      {
+       "word": 74,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 78,
+       "v": "softSmile"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 78,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 13
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "14_shot",
+   "cue": 82,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "handsOnHips",
+       "word": 84
+      }
+     ],
+     "faces": [
+      {
+       "word": 82,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 84,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 84,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "15_shot",
+   "cue": 87,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "walk",
+       "word": 89
+      }
+     ],
+     "faces": [
+      {
+       "word": 87,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 89,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "16_shot",
+   "cue": 92,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "crossArms",
+       "word": 95
+      }
+     ],
+     "faces": [
+      {
+       "word": 92,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 95,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "17_shot",
+   "cue": 99,
+   "set": "restaurant",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 100
+      }
+     ],
+     "faces": [
+      {
+       "word": 99,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 100,
+       "v": "confused"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 100,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 17
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "18_shot",
+   "cue": 102,
+   "set": "restaurant",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "laughHard",
+       "word": 104
+      }
+     ],
+     "faces": [
+      {
+       "word": 102,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 104,
+       "v": "laughBig"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "19_shot",
+   "cue": 109,
+   "set": "restaurant",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "stopHand",
+       "word": 115
+      }
+     ],
+     "faces": [
+      {
+       "word": 109,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 115,
+       "v": "shocked"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "20_shot",
+   "cue": 117,
+   "set": "restaurant",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      8,
+      1
+     ],
+     "yaw": -90,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "stand",
+       "at": 72
+      }
+     ],
+     "faces": [
+      {
+       "word": 117,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 122,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        8,
+        1
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        -2.8,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "character": "client",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 120,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "21_shot",
+   "cue": 123,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "thinkChin",
+       "word": 129
+      }
+     ],
+     "faces": [
+      {
+       "word": 123,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 129,
+       "v": "thinking"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 126,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 21
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "22_shot",
+   "cue": 130,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "fistPump",
+       "word": 133
+      }
+     ],
+     "faces": [
+      {
+       "word": 130,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 133,
+       "v": "idea"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "23_shot",
+   "cue": 135,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "handsOnHips",
+       "word": 137
+      }
+     ],
+     "faces": [
+      {
+       "word": 135,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 137,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "24_shot",
+   "cue": 140,
+   "set": "heroStage",
+   "look": "HERO_BLUE",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "beckon",
+       "word": 141
+      }
+     ],
+     "faces": [
+      {
+       "word": 140,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 141,
+       "v": "happyArcs"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "25_shot",
+   "cue": 143,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "crossArms",
+       "word": 145
+      }
+     ],
+     "faces": [
+      {
+       "word": 143,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 145,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 145,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 25
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "26_shot",
+   "cue": 147,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 149
+      }
+     ],
+     "faces": [
+      {
+       "word": 147,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 149,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 149,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "27_shot",
+   "cue": 152,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "walk",
+       "word": 160
+      }
+     ],
+     "faces": [
+      {
+       "word": 152,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 160,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "28_shot",
+   "cue": 161,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "fistPump",
+       "word": 163
+      }
+     ],
+     "faces": [
+      {
+       "word": 161,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 163,
+       "v": "bigHappy"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "29_shot",
+   "cue": 167,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "nodAgree",
+       "word": 169
+      }
+     ],
+     "faces": [
+      {
+       "word": 167,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 169,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 169,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 29
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "30_shot",
+   "cue": 172,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      8,
+      1
+     ],
+     "yaw": -90,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "stand",
+       "at": 72
+      }
+     ],
+     "faces": [
+      {
+       "word": 172,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 177,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        8,
+        1
+       ]
+      },
+      {
+       "f": 72,
+       "pos": [
+        -2.8,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "31_shot",
+   "cue": 178,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "thinkChin",
+       "word": 180
+      }
+     ],
+     "faces": [
+      {
+       "word": 178,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 180,
+       "v": "dotSmile"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.3
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.5,
+       4.7,
+       7.7
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "32_shot",
+   "cue": 183,
+   "set": "playground",
+   "look": "DAY_SUN",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      8,
+      1
+     ],
+     "yaw": -90,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      },
+      {
+       "clip": "stand",
+       "at": 60
+      }
+     ],
+     "faces": [
+      {
+       "word": 183,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 185,
+       "v": "neutralTalk"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        8,
+        1
+       ]
+      },
+      {
+       "f": 60,
+       "pos": [
+        -2.8,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "character": "client",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 185,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "33_shot",
+   "cue": 188,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      -1.5,
+      -2
+     ],
+     "yaw": 15,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "beckon",
+       "word": 191
+      }
+     ],
+     "faces": [
+      {
+       "word": 188,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 191,
+       "v": "happyArcs"
+      }
+     ],
+     "look": [
+      -0.02,
+      0.0
+     ]
+    },
+    {
+     "character": "boss",
+     "pos": [
+      2.6,
+      -2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 191,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7,
+       7.5,
+       22
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       6.5,
+       17
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "roblox",
+     "count": 24,
+     "area": [
+      -14,
+      -16,
+      14,
+      -6
+     ],
+     "facing": 0,
+     "mood": "calm",
+     "walk": 0.35,
+     "seed": 33
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "34_shot",
+   "cue": 195,
+   "set": "officeRoom",
+   "look": "INTERIOR_NEUTRAL",
+   "actors": [
+    {
+     "character": "hero",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "talk": true,
+     "clips": [
+      {
+       "clip": "namaste",
+       "word": 198
+      }
+     ],
+     "faces": [
+      {
+       "word": 195,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 198,
+       "v": "loveStruck"
+      }
+     ],
+     "look": [
+      0.02,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       4.4,
+       11.5
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2,
+       4.4,
+       9.2
+      ],
+      "target": [
+       0,
+       3.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "at": 0
+    }
+   ]
+  }
+ ]
+}

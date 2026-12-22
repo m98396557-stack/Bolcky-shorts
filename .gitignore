@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+projects/*/final.json
+projects/*/sounds.json
+projects/*/storyboard.json
+projects/*/board_labels.json
+projects/*/beats.md
+__pycache__/
+.venv/
