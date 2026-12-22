@@ -6,7 +6,7 @@ on:
       project:
         description: "Project folder inside projects/"
         required: true
-        default: "library-whisper"
+        default: "hundred-words"
       scale:
         description: "Render scale (1.0 = 1080x1920, 0.5 = fast preview)"
         required: true
@@ -14,7 +14,7 @@ on:
       lang:
         description: "Whisper language (hi, en, ...)"
         required: true
-        default: "hi"
+        default: "en"
       model:
         description: "Whisper model (tiny, base, small, medium)"
         required: true
