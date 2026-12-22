@@ -63,6 +63,7 @@ jobs:
             MUSIC_ARG="--music $P/audio/music.wav --bed-db 10.5"
           fi
           python3 scripts/mix_audio.py "$P/audio/narration.wav" "$P/words.json" "public/audio/${{ inputs.project }}.wav" --sounds "$P/sounds.json" --sfx-dir sfx $MUSIC_ARG
+          cp "public/audio/${{ inputs.project }}.wav" "public/audio/mix.wav"
           python3 - << 'EOF'
           import json
           p = "projects/${{ inputs.project }}/final.json"
@@ -127,6 +128,7 @@ jobs:
           mkdir -p "projects/${{ inputs.project }}" public/audio out
           cp "../prep/projects/${{ inputs.project }}/final.json" "projects/${{ inputs.project }}/final.json"
           cp "../prep/public/audio/${{ inputs.project }}.wav" "public/audio/${{ inputs.project }}.wav"
+          cp "../prep/public/audio/${{ inputs.project }}.wav" "public/audio/mix.wav"
           TOTAL=$(cat ../prep/total_frames.txt)
           PART=${{ matrix.part }}
           START=$(( PART * (TOTAL + 1) / 20 ))
