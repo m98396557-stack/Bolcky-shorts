@@ -6,7 +6,7 @@ on:
       project:
         description: "Project folder inside projects/"
         required: true
-        default: "late-excuse"
+        default: "last-bench-nap"
       scale:
         description: "Render scale (1.0 = 1080x1920, 0.5 = fast preview)"
         required: true
