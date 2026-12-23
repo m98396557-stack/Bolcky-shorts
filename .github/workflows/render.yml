@@ -1,53 +1,161 @@
-name: Render Hybrid 2.5D Short
+name: Render One Lie A Day Short
 
 on:
   workflow_dispatch:
 
 jobs:
-  render:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      total_frames: ${{ steps.meta.outputs.total_frames }}
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - name: Install system deps
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg unzip libgl1-mesa-dri mesa-utils xvfb
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg unzip
 
-      - name: Unzip 2.5D project
+      - name: Install Python aligner deps
+        run: pip install -q faster-whisper numpy
+
+      - name: Unpack project zip
         run: |
-          rm -rf app
-          mkdir -p app
-          unzip -o hybrid-25d-speed-test-under25mb.zip -d app
+          rm -rf work
+          mkdir -p work
+          unzip -o blocky-studio-one-lie-under25mb.zip -d work
 
-      - name: Install npm packages
-        working-directory: app
-        run: npm install
+      - name: Install Node deps
+        working-directory: work
+        run: npm install --legacy-peer-deps
 
-      - name: Typecheck
-        working-directory: app
-        run: npx tsc --noEmit || true
-
-      - name: Render Hybrid25D (1080x1920, 30fps, 27s)
-        working-directory: app
+      - name: Align voiceover to word timestamps
+        working-directory: work
         run: |
-          mkdir -p out
-          xvfb-run -a npx remotion render src/index.ts Hybrid25D out/hybrid-25d-speed-test.mp4 \
-            --codec=h264 \
-            --pixel-format=yuv420p \
-            --crf=20 \
-            --gl=angle \
-            --concurrency=2
+          python3 scripts/align.py projects/one-lie
+          mkdir -p projects/one-lie/audio
+          cp public/audio/mix.wav projects/one-lie/audio/mix.wav
 
-      - name: Upload video artifact
+      - name: Build final.json
+        working-directory: work
+        run: |
+          npx tsx scripts/build-video.ts projects/one-lie
+
+      - name: Compute total frame count
+        id: meta
+        working-directory: work
+        run: |
+          TOTAL=$(python3 -c '
+          import json
+          d = json.load(open("projects/one-lie/final.json"))
+          shots = d["shots"]["shots"]
+          total = sum(s["frames"] for s in shots) - 1
+          print(total)
+          ')
+          echo "total_frames=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "Last frame index: $TOTAL"
+
+      - name: Upload prepared bundle
         uses: actions/upload-artifact@v4
         with:
-          name: hybrid-25d-speed-test
-          path: app/out/hybrid-25d-speed-test.mp4
+          name: prepared-one-lie
+          path: work/
+          retention-days: 1
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3]
+    steps:
+      - name: Download prepared bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-one-lie
+          path: work
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Chromium/FFmpeg deps for Remotion
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y -qq libasound2
+
+      - name: Render chunk ${{ matrix.chunk }}
+        working-directory: work
+        env:
+          TOTAL: ${{ needs.prepare.outputs.total_frames }}
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          read START END < <(python3 -c "
+          total = int('$TOTAL') + 1
+          c = int('$CHUNK')
+          n = 4
+          s = (total * c) // n
+          e = ((total * (c + 1)) // n) - 1
+          print(s, e)
+          ")
+          echo "Rendering chunk $CHUNK: frames $START to $END"
+          mkdir -p out
+          npx remotion render src/index.ts Final "out/chunk-${CHUNK}.mp4" \
+            --props=projects/one-lie/final.json \
+            --frames="${START}-${END}" \
+            --muted \
+            --gl=angle \
+            --concurrency=2 \
+            --codec=h264
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: work/out/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 1
+
+  stitch:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download audio from prepared bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-one-lie
+          path: work
+
+      - name: Download all video chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Stitch video chunks and mux audio
+        run: |
+          printf "file '%s/chunks/chunk-0.mp4'\nfile '%s/chunks/chunk-1.mp4'\nfile '%s/chunks/chunk-2.mp4'\nfile '%s/chunks/chunk-3.mp4'\n" "$PWD" "$PWD" "$PWD" "$PWD" > concat.txt
+          ffmpeg -y -f concat -safe 0 -i concat.txt -i work/public/audio/mix.wav \
+            -c:v copy -c:a aac -b:a 192k -shortest \
+            one-lie-a-day-1080x1920.mp4
+
+      - name: Upload final Short MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-lie-a-day-final-mp4
+          path: one-lie-a-day-1080x1920.mp4
+          retention-days: 7
