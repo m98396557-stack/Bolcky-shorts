@@ -2,6 +2,47 @@ name: Render One Lie A Day Short
 
 on:
   workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder inside projects/"
+        required: true
+        default: "one-lie"
+        type: string
+      lang:
+        description: "Voiceover language"
+        required: true
+        default: "en"
+        type: choice
+        options:
+          - en
+          - hi
+      whisper_model:
+        description: "Whisper align model (small is fast for English)"
+        required: true
+        default: "small"
+        type: choice
+        options:
+          - small
+          - base
+          - medium
+      scale:
+        description: "Render scale (1.0 = full 1080x1920, 0.5 = fast preview)"
+        required: true
+        default: "1.0"
+        type: choice
+        options:
+          - "1.0"
+          - "0.75"
+          - "0.5"
+      concurrency:
+        description: "Remotion browser concurrency per chunk"
+        required: true
+        default: "2"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
 
 jobs:
   prepare:
@@ -25,7 +66,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg unzip
 
       - name: Install Python aligner deps
-        run: pip install -q faster-whisper numpy
+        run: pip install -q faster-whisper numpy imageio-ffmpeg
 
       - name: Unpack project zip
         run: |
@@ -40,25 +81,33 @@ jobs:
       - name: Align voiceover to word timestamps
         working-directory: work
         run: |
-          python3 scripts/align.py projects/one-lie
-          mkdir -p projects/one-lie/audio
-          cp public/audio/mix.wav projects/one-lie/audio/mix.wav
+          PROJ="projects/${{ inputs.project }}"
+          python3 scripts/align.py \
+            "${PROJ}/audio/narration.wav" \
+            "${PROJ}/script.txt" \
+            "${PROJ}/words.json" \
+            --lang "${{ inputs.lang }}" \
+            --model "${{ inputs.whisper_model }}"
+          mkdir -p "${PROJ}/audio"
+          cp public/audio/mix.wav "${PROJ}/audio/mix.wav"
 
       - name: Build final.json
         working-directory: work
         run: |
-          npx tsx scripts/build-video.ts projects/one-lie
+          npx tsx scripts/build-video.ts "projects/${{ inputs.project }}"
 
       - name: Compute total frame count
         id: meta
         working-directory: work
+        env:
+          PROJ: ${{ inputs.project }}
         run: |
           TOTAL=$(python3 -c '
-          import json
-          d = json.load(open("projects/one-lie/final.json"))
+          import json, os
+          p = os.environ["PROJ"]
+          d = json.load(open(f"projects/{p}/final.json"))
           shots = d["shots"]["shots"]
-          total = sum(s["frames"] for s in shots) - 1
-          print(total)
+          print(sum(s["frames"] for s in shots) - 1)
           ')
           echo "total_frames=$TOTAL" >> "$GITHUB_OUTPUT"
           echo "Last frame index: $TOTAL"
@@ -66,7 +115,7 @@ jobs:
       - name: Upload prepared bundle
         uses: actions/upload-artifact@v4
         with:
-          name: prepared-one-lie
+          name: prepared-${{ inputs.project }}
           path: work/
           retention-days: 1
 
@@ -76,12 +125,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chunk: [0, 1, 2, 3]
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - name: Download prepared bundle
         uses: actions/download-artifact@v4
         with:
-          name: prepared-one-lie
+          name: prepared-${{ inputs.project }}
           path: work
 
       - uses: actions/setup-node@v4
@@ -102,19 +151,20 @@ jobs:
           read START END < <(python3 -c "
           total = int('$TOTAL') + 1
           c = int('$CHUNK')
-          n = 4
+          n = 20
           s = (total * c) // n
           e = ((total * (c + 1)) // n) - 1
           print(s, e)
           ")
-          echo "Rendering chunk $CHUNK: frames $START to $END"
+          echo "Rendering chunk $CHUNK: frames $START to $END (scale=${{ inputs.scale }})"
           mkdir -p out
           npx remotion render src/index.ts Final "out/chunk-${CHUNK}.mp4" \
-            --props=projects/one-lie/final.json \
+            --props="projects/${{ inputs.project }}/final.json" \
             --frames="${START}-${END}" \
+            --scale="${{ inputs.scale }}" \
             --muted \
             --gl=angle \
-            --concurrency=2 \
+            --concurrency="${{ inputs.concurrency }}" \
             --codec=h264
 
       - name: Upload rendered chunk
@@ -131,10 +181,10 @@ jobs:
       - name: Download audio from prepared bundle
         uses: actions/download-artifact@v4
         with:
-          name: prepared-one-lie
+          name: prepared-${{ inputs.project }}
           path: work
 
-      - name: Download all video chunks
+      - name: Download all 20 video chunks
         uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
@@ -146,16 +196,19 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Stitch video chunks and mux audio
+      - name: Stitch 20 video chunks and mux audio
         run: |
-          printf "file '%s/chunks/chunk-0.mp4'\nfile '%s/chunks/chunk-1.mp4'\nfile '%s/chunks/chunk-2.mp4'\nfile '%s/chunks/chunk-3.mp4'\n" "$PWD" "$PWD" "$PWD" "$PWD" > concat.txt
+          : > concat.txt
+          for i in $(seq 0 19); do
+            echo "file '$PWD/chunks/chunk-${i}.mp4'" >> concat.txt
+          done
           ffmpeg -y -f concat -safe 0 -i concat.txt -i work/public/audio/mix.wav \
             -c:v copy -c:a aac -b:a 192k -shortest \
-            one-lie-a-day-1080x1920.mp4
+            "${{ inputs.project }}-final.mp4"
 
       - name: Upload final Short MP4
         uses: actions/upload-artifact@v4
         with:
-          name: one-lie-a-day-final-mp4
-          path: one-lie-a-day-1080x1920.mp4
+          name: ${{ inputs.project }}-final-mp4
+          path: ${{ inputs.project }}-final.mp4
           retention-days: 7
